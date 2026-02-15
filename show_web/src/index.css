@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* 浅色主题（默认） */
+:root,
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: rgba(0, 0, 0, 0.03);
+  --bg-tertiary: rgba(0, 0, 0, 0.06);
+  --text-primary: #000000;
+  --text-secondary: rgba(0, 0, 0, 0.7);
+  --text-tertiary: rgba(0, 0, 0, 0.5);
+  --border-color: rgba(0, 0, 0, 0.1);
+  --border-hover: rgba(0, 0, 0, 0.2);
+}
+
+/* 深色主题 */
+[data-theme="dark"] {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: rgba(255, 255, 255, 0.05);
+  --bg-tertiary: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.2);
+}
+
+/* Base styles */
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  transition: background-color 0.7s ease, color 0.7s ease;
+}
+
+/* 禁用文本选择高亮和文本光标 + 全局过渡效果 */
+body * {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  transition: background-color 0.7s ease, border-color 0.7s ease, color 0.3s ease;
+}
+
+/* 链接和按钮保持 pointer 光标 */
+a, button, [role="button"] {
+  cursor: pointer;
+}
+
+/* 输入框允许选择文本 */
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
